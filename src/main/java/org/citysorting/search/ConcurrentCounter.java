@@ -8,8 +8,22 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+/**
+ * Подсчитывает вхождения элемента в списке с помощью рабочих потоков.
+ *
+ * Из меню вызови new ConcurrentCounter<City>().count(cities, target).
+ * Передай текущий список городов и город, который ввёл пользователь.
+ * Для сравнения используется Objects.equals.
+ *
+ * Метод возвращает число совпадений типа long, включая 0,
+ * если совпадений нет. Меню выводит число в консоль и сохраняет его вместе
+ * с искомым городом для последующей записи в файл.
+ *
+ * <T> тип элементов списка
+ */
+
 public final class ConcurrentCounter<T> {
-    public long count(List<T> data, T targer) {
+    public long count(List<T> data, T target) {
         Object[] elements = data.toArray();
         if (elements.length == 0) {
             return 0;
@@ -24,7 +38,7 @@ public final class ConcurrentCounter<T> {
             for (int worker = 0; worker < workers; worker++) {
                 int start = (int) ((long) worker * elements.length / workers);
                 int end = (int) ((worker + 1L) * elements.length / workers);
-                results.add(executor.submit(() -> countRange(elements, targer, start, end)));
+                results.add(executor.submit(() -> countRange(elements, target, start, end)));
             }
 
             long total = 0;

@@ -14,6 +14,20 @@ import static java.nio.file.StandardOpenOption.CREATE;
 import static java.nio.file.StandardOpenOption.READ;
 import static java.nio.file.StandardOpenOption.WRITE;
 
+/**
+ * Дописывает список городов и результаты подсчёта в файлы UTF-8.
+ *
+ * Для сохранения отсортированного списка вызови append(cities, path).
+ * Каждый город записывается в формате название;население;год.
+ *
+ * Для сохранения результата вызови appendCount(target, count, path).
+ * Передай искомый город, число совпадений и путь к отдельному файлу.
+ * Формат записи название;население;год;число_совпадений.
+ *
+ * Оба метода возвращают void. Меню сообщает об успешной записи
+ * после вызова и показывает сообщение об ошибке при IOException.
+ */
+
 public class FileOutputService {
     public void append(List<City> data, Path path) throws IOException {
         writeLines(path, data.stream().map(this::formatCity).toList());
@@ -45,7 +59,7 @@ public class FileOutputService {
                     write(channel, System.lineSeparator());
                 }
                 for (String line : lines) {
-                    write(channel, System.lineSeparator());
+                    write(channel, line + System.lineSeparator());
                 }
             } catch (IOException exception) {
                 try {

@@ -1,5 +1,10 @@
 package org.citysorting.sorting;
 
+import org.citysorting.collection.CustomArrayList;
+import org.citysorting.model.City;
+
+import java.util.Comparator;
+
 public interface SortStrategy {
 //В программе должен использовать паттерн стратегия.
     //Сортировать необходимо кастомные классы - класс должен иметь реализованный паттерн Builder.
@@ -9,5 +14,5 @@ public interface SortStrategy {
     // что объекты классов будут сортироваться по какому-либо числовому полю:
     // объекты с четными значениями этого поля должны быть отсортированы в
     // натуральном порядке, а с нечетными – оставаться на исходных позициях.
-
+    void sort(CustomArrayList<City> cities, Comparator<City> comparator);
 }

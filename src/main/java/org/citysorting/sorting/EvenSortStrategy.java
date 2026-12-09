@@ -1,6 +1,15 @@
 package org.citysorting.sorting;
 
+import org.citysorting.collection.CustomArrayList;
+import org.citysorting.model.City;
+
+import java.util.Comparator;
+
 public class EvenSortStrategy implements SortStrategy {
+    @Override
+    public void sort(CustomArrayList<City> cities, Comparator<City> comparator) {
+
+    }
 
     //Сортировать необходимо кастомные классы - класс должен иметь реализованный паттерн Builder.
     // Для вводимых данных (в тч из файла) должна производиться валидация данных.

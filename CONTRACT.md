@@ -59,17 +59,15 @@ FileOutputService
 
 |Класс или интерфейс | Конструктор или метод | Вход| Выход | Действие и ошибки | Добавил|
 |---|---|---|---|---|---|
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
+|`sorting.SortStrategy`|`sort(cities, comparator)`|`CustomArrayList<City> cities — список городов, Comparator<City> comparator — правило сравнения|`void`|`Контракт стратегии сортировки. Сортирует переданный список на месте (in-place).`|Владелец|
+|`sorting.DefaultSortStrategy`|`DefaultSortStrategy()`|``|`Новый объект DefaultSortStrategy`|``|Владелец|
+|`sorting.DefaultSortStrategy`|`sort(cities, comparator)`|`CustomArrayList<City> cities — список городов, Comparator<City> comparator — правило сравнения|`void`|`Выполняет базовую сортировку всего списка по переданному компаратору. Если список или компаратор null, либо размер <= 1 — ничего не делает.`|Владелец|
+|`sorting.EvenSortStrategy`|`EvenSortStrategy()`|``|`Новый объект EvenSortStrategy`|``|Владелец|
+|`sorting.EvenSortStrategy`|`sort(cities, comparator)`|`CustomArrayList<City> cities — список городов, Comparator<City> comparator — правило сравнения|`void`|`Сортирует только города с чётным значением населения (population % 2 == 0) по переданному компаратору. Города с нечётным населением остаются на исходных позициях.`|Владелец|
+|`sorting.SortContext`|`SortContext(strategy)`|`SortStrategy strategy — выбранная стратегия сортировки|`Новый объект SortContext`|`Инициализирует контекст с заданной стратегией.`|Владелец|
+|`sorting.SortContext`|`setStrategy(strategy)`|`SortStrategy strategy — новая стратегия сортировки|`void`|`Позволяет сменить стратегию сортировки на лету.`|Владелец|
+|`sorting.SortContext`|`sort(cities, comparator)`|`CustomArrayList<City> cities — список городов, Comparator<City> comparator — правило сравнения|`void`|`Запускает сортировку текущей стратегией. Если strategy == null — ничего не делает.`|Владелец|
+|`sorting.SortingAlgorithm`|`selectionSort(cities, comparator)`|`CustomArrayList<City> cities — список городов, Comparator<City> comparator — правило сравнения|`void`|`Статический метод сортировки выбором (in-place). Если список или компаратор null, либо размер <= 1 — ничего не делает.`|Владелец|
 
 5\ Игорь Хайрутдинов
 

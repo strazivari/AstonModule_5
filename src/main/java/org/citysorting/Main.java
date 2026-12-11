@@ -1,5 +1,9 @@
 package org.citysorting;
 
+import org.citysorting.ui.ConsoleMenu;
+
 public class Main {
-    // создаем ConsoleMenu и вызываем run()
+    static void main(){
+        new ConsoleMenu().run();
+    }
 }

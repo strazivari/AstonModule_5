@@ -1,13 +1,31 @@
 package org.citysorting.sorting;
 
+import org.citysorting.collection.CustomArrayList;
+import org.citysorting.model.City;
+
+import java.util.Comparator;
+
 public class EvenSortStrategy implements SortStrategy {
+    @Override
+    public void sort(CustomArrayList<City> cities, Comparator<City> comparator) {
+        if (cities == null || comparator == null || cities.size() <= 1) {
+            return;
+        }
 
-    //Сортировать необходимо кастомные классы - класс должен иметь реализованный паттерн Builder.
-    // Для вводимых данных (в тч из файла) должна производиться валидация данных.
-    //Сортировка должна быть базово реализована по всем 3 полям.
-    //дополнительно к основным сортировкам реализовать эти же алгоритмы сортировки таким образом,
-    // что объекты классов будут сортироваться по какому-либо числовому полю:
-    // объекты с четными значениями этого поля должны быть отсортированы в
-    // натуральном порядке, а с нечетными – оставаться на исходных позициях.
+        CustomArrayList<City> copyCities = new CustomArrayList<>();
 
+        for (int i = 0; i < cities.size(); i++) {
+            if (cities.get(i).getPopulation() % 2 == 0) {
+                copyCities.add(cities.get(i));
+            }
+        }
+        SortingAlgorithm.selectionSort(copyCities, comparator);
+        int copyIndex = 0;
+        for (int i = 0; i < cities.size(); i++) {
+            if (cities.get(i).getPopulation() % 2 == 0) {
+                cities.set(i, copyCities.get(copyIndex));
+                copyIndex++;
+            }
+        }
+    }
 }

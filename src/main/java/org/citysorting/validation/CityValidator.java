@@ -1,23 +1,31 @@
 package org.citysorting.validation;
 
-public class CityValidator {
+import java.util.regex.Pattern;
 
-    // вызывается из Builder перед созданием объекта City
+public final class CityValidator {
 
-    // сюда прилетают:
-    // String name
-    // int population
-    // int foundationYear
-    // static void validate(String name, int population,int foundationYear)
-    // проверяем все 3 поля
-    // название не null, не пустое и не состоит из пробелов
-    // без левых символов
-    // население больше 0
-    // год основания от -10000 до текущего года
-    // 0 год не допускаем, отрицательные - до нашей эры
-    // если все ок, ничего не возвращаем
-    // если данные невалидные - IllegalArgumentException
-    // в исключении указываем, что именно не так
-    // сюда не пихаем вывод в консоль
+    private static final Pattern NAME_PATTERN =
+            Pattern.compile("^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё\\s-]{1,49}$");
+    private static final int MIN_YEAR = 862;
+    private static final int MAX_YEAR = 2026;
 
+    private CityValidator() {
+    }
+
+    public static void validate(String name, int population, int foundedYear) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Название города не может быть пустым");
+        }
+        if (!NAME_PATTERN.matcher(name.trim()).matches()) {
+            throw new IllegalArgumentException(
+                    "Название должно состоять из букв, пробелов и дефисов (2-50 символов): " + name);
+        }
+        if (population <= 0) {
+            throw new IllegalArgumentException("Население должно быть положительным числом: " + population);
+        }
+        if (foundedYear < MIN_YEAR || foundedYear > MAX_YEAR) {
+            throw new IllegalArgumentException(
+                    "Год основания должен быть в диапазоне [" + MIN_YEAR + ", " + MAX_YEAR + "]: " + foundedYear);
+        }
+    }
 }

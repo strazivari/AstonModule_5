@@ -12,7 +12,7 @@ public class RandomCityFiller implements CityFiller {
             "Самара", "Уфа", "Пермь", "Волгоград", "Красноярск"
     };
     private static final int MIN_POPULATION = 50_000;
-    private static final int MAX_POPULATION = 13_000_000;
+    private static final int MAX_POPULATION = 1_500_000;
     private static final int MIN_YEAR = 862;
     private static final int MAX_YEAR = 2025;
 

@@ -54,6 +54,7 @@ public class ConsoleMenu {
     }
 
     public void run(){
+        Scanner s=new Scanner(System.in);
         while(true){
             boolean continueLoop=true;
             System.out.println("Коллекции с городами. Главное меню");
@@ -66,7 +67,6 @@ public class ConsoleMenu {
             System.out.println("5. Сохранить данные в файл");
             System.out.println("0. Выход");
             System.out.print("Ваше действие: ");
-            Scanner s=new Scanner(System.in);
             String choice=s.nextLine();
             try{
                 int ch=Integer.parseInt(choice);

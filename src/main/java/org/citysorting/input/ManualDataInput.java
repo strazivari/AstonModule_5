@@ -1,43 +1,52 @@
 package org.citysorting.input;
 
-import java.util.Scanner;
-import java.util.stream.IntStream;
 import org.citysorting.collection.CustomArrayList;
+
 import org.citysorting.model.City;
-import org.citysorting.validation.CityValidator;
 
-public class ManualDataInput implements DataInput {
+import java.io.EOFException;
+import java.io.UncheckedIOException;
+import java.util.Objects;
+import java.util.Scanner;
 
+public final class ManualDataInput implements DataInput {
     private final Scanner scanner;
 
     public ManualDataInput(Scanner scanner) {
-        this.scanner = scanner;
+        this.scanner = Objects.requireNonNull(scanner, "Scanner");
     }
 
     @Override
     public CustomArrayList<City> fill(int length) {
-        return IntStream.range(0, length)
-                .mapToObj(i -> {
-                    System.out.println("Город №" + (i + 1) + " из " + length);
-                    return readCity();
-                })
-                .collect(CustomArrayList::new, CustomArrayList::add, CustomArrayList::addAll);
+        CustomArrayList<City> collection = new CustomArrayList<>();
+        for (int i = 0; i < length; i++) {
+            collection.add(readCity());
+        }
+        return collection;
     }
 
+    /** Читает одну запись целиком или три поля по очереди. */
     private City readCity() {
         while (true) {
             try {
-                System.out.print("Название: ");
-                String name = scanner.nextLine().trim();
-                System.out.print("Население: ");
-                int population = Integer.parseInt(scanner.nextLine().trim());
-                System.out.print("Год основания: ");
-                int year = Integer.parseInt(scanner.nextLine().trim());
-                CityValidator.validate(name, population, year);
-                return City.builder().name(name).population(population).foundedYear(year).build();
+                String first = prompt("Название города или строка название;население;год: ");
+                if (first.isBlank() || first.contains(";")) {
+                    return CityParser.parse(first);
+                }
+                int population = CityParser.parseNumber(prompt("Население: "), "Население");
+                int year = CityParser.parseNumber(prompt("Год основания: "), "Год основания");
+                return City.builder().name(first).population(population).foundedYear(year).build();
             } catch (IllegalArgumentException e) {
-                System.out.println("Ошибка валидации: " + e.getMessage() + ". Повторите ввод.");
+                System.out.println("Ошибка: " + e.getMessage() + ". Повторите ввод этого города.");
             }
         }
+    }
+
+    private String prompt(String message) {
+        System.out.print(message);
+        if (!scanner.hasNextLine()) {
+            throw new UncheckedIOException(new EOFException("Ввод прерван до завершения записи"));
+        }
+        return scanner.nextLine();
     }
 }

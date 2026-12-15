@@ -1,6 +1,7 @@
 package org.citysorting.ui;
 
 import org.citysorting.collection.CustomArrayList;
+import org.citysorting.input.DataInput;
 import org.citysorting.input.FileDataInput;
 import org.citysorting.input.ManualDataInput;
 import org.citysorting.input.RandomDataInput;
@@ -11,9 +12,9 @@ import org.citysorting.sorting.*;
 import org.citysorting.validation.CityValidator;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Path;
 import java.util.Comparator;
-import java.util.Random;
 import java.util.Scanner;
 
 public class ConsoleMenu {
@@ -36,6 +37,22 @@ public class ConsoleMenu {
     }
     CountResult searchResult;
     CustomArrayList<City> collection;
+
+    /** Заполняет коллекцию и перехватывает ошибки файлов и ввода, чтобы приложение не падало. */
+    private boolean fillCollection(Scanner s, DataInput input, int n) {
+        try {
+            collection = input.fill(n);
+            System.out.println("Готово. Для продолжения нажмите Enter.");
+            s.nextLine();
+            return true;
+        } catch (UncheckedIOException | IllegalArgumentException e) {
+            System.out.println("Не удалось заполнить коллекцию: " + e.getMessage());
+            System.out.println("Для продолжения нажмите Enter.");
+            s.nextLine();
+            return false;
+        }
+    }
+
     public void run(){
         while(true){
             boolean continueLoop=true;
@@ -79,10 +96,8 @@ public class ConsoleMenu {
                                                     System.out.println("Вы ввели недопустимое число! Для продолжения нажмите Enter.");
                                                     successfulInput2=false;
                                                     s.nextLine();
-                                                }else {
-                                                    collection=new ManualDataInput(s).fill(n);
-                                                    System.out.println("Готово. Для продолжения нажмите Enter.");
-                                                    s.nextLine();
+                                                }else if(!fillCollection(s, new ManualDataInput(s), n)) {
+                                                    successfulInput2=false;
                                                 }
                                             }catch(NumberFormatException nfe){
                                                 System.out.println("Вы ввели не число! Для продолжения нажмите Enter.");
@@ -104,10 +119,8 @@ public class ConsoleMenu {
                                                     System.out.println("Вы ввели недопустимое число! Для продолжения нажмите Enter.");
                                                     successfulInput2=false;
                                                     s.nextLine();
-                                                }else {
-                                                    collection=new RandomDataInput().fill(n);
-                                                    System.out.println("Готово. Для продолжения нажмите Enter.");
-                                                    s.nextLine();
+                                                }else if(!fillCollection(s, new RandomDataInput(), n)) {
+                                                    successfulInput2=false;
                                                 }
                                             }catch(NumberFormatException nfe){
                                                 System.out.println("Вы ввели не число! Для продолжения нажмите Enter.");
@@ -129,10 +142,8 @@ public class ConsoleMenu {
                                                     System.out.println("Вы ввели недопустимое число! Для продолжения нажмите Enter.");
                                                     successfulInput2=false;
                                                     s.nextLine();
-                                                }else {
-                                                    collection=new FileDataInput(s).fill(n);
-                                                    System.out.println("Готово. Для продолжения нажмите Enter.");
-                                                    s.nextLine();
+                                                }else if(!fillCollection(s, new FileDataInput(s), n)) {
+                                                    successfulInput2=false;
                                                 }
                                             }catch(NumberFormatException nfe){
                                                 System.out.println("Вы ввели не число! Для продолжения нажмите Enter.");
@@ -445,6 +456,11 @@ public class ConsoleMenu {
                 }
             } catch (NumberFormatException e) {
                 System.err.println("Недопустимый вариант выбора!");
+                System.err.println("Для продолжения нажмите Enter.");
+                s.nextLine();
+            } catch (RuntimeException e) {
+                // Страховка: любая непредвиденная ошибка не должна аварийно завершать приложение.
+                System.err.println("Произошла ошибка: "+e.getMessage());
                 System.err.println("Для продолжения нажмите Enter.");
                 s.nextLine();
             }

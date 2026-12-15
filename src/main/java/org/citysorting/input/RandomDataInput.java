@@ -1,33 +1,60 @@
 package org.citysorting.input;
 
-import java.util.SplittableRandom;
-import java.util.stream.Stream;
 import org.citysorting.collection.CustomArrayList;
 import org.citysorting.model.City;
-import org.citysorting.validation.CityValidator;
 
-public class RandomDataInput implements DataInput {
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Objects;
+import java.util.SplittableRandom;
+import java.util.random.RandomGenerator;
 
-    private static final String[] NAMES = {
-            "Москва", "Санкт-Петербург", "Казань", "Новосибирск", "Екатеринбург",
-            "Самара", "Уфа", "Пермь", "Волгоград", "Красноярск"
-    };
-    private static final int MIN_POPULATION = 50_000;
-    private static final int MAX_POPULATION = 1_500_000;
-    private static final int MIN_YEAR = 862;
-    private static final int MAX_YEAR = 2025;
+public final class RandomDataInput implements DataInput {
+    private static final Path CATALOG = Path.of("cities.csv");
 
-    private final SplittableRandom random = new SplittableRandom();
+    private final RandomGenerator random;
+
+    public RandomDataInput() {
+        this(new SplittableRandom());
+    }
+
+    // В тесте можно задать генератор с известной последовательностью индексов.
+    RandomDataInput(RandomGenerator random) {
+        this.random = Objects.requireNonNull(random);
+    }
 
     @Override
     public CustomArrayList<City> fill(int length) {
-        return Stream.generate(() -> City.builder()
-                        .name(NAMES[random.nextInt(NAMES.length)])
-                        .population(random.nextInt(MIN_POPULATION, MAX_POPULATION))
-                        .foundedYear(random.nextInt(MIN_YEAR, MAX_YEAR))
-                        .build())
-                .limit(length)
-                .peek(city -> CityValidator.validate(city.getName(), city.getPopulation(), city.getFoundedYear()))
-                .collect(CustomArrayList::new, CustomArrayList::add, CustomArrayList::addAll);
+        try {
+            CustomArrayList<City> catalog = readCatalog();
+            CustomArrayList<City> collection = new CustomArrayList<>();
+            // Берём целый неизменяемый City. Запись остаётся доступной для следующего выбора.
+            for (int i = 0; i < length; i++) {
+                collection.add(catalog.get(random.nextInt(catalog.size())));
+            }
+            return collection;
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private CustomArrayList<City> readCatalog() throws IOException {
+        if (!Files.isRegularFile(CATALOG)) {
+            throw new IOException("Справочник cities.csv не найден в папке проекта");
+        }
+        try (BufferedReader reader = Files.newBufferedReader(CATALOG, StandardCharsets.UTF_8)) {
+            CustomArrayList<City> catalog = CityParser.parseLines(reader.lines())
+                    .collect(CustomArrayList::new, CustomArrayList::add, CustomArrayList::addAll);
+            if (catalog.isEmpty()) {
+                throw new IOException("Справочник городов пуст");
+            }
+            return catalog;
+        } catch (UncheckedIOException e) {
+            throw new IOException("Ошибка чтения cities.csv. " + e.getCause().getMessage(), e.getCause());
+        }
     }
 }

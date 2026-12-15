@@ -1,14 +1,52 @@
 package org.citysorting.input;
 
-public class ManualDataInput implements DataInput {
+import org.citysorting.collection.CustomArrayList;
 
-    //этот класс вызывается при вызове из ConsoleMenu(сюда прилетает scanner), запрашиваем название города, население, год основания
-    // через билдер создаем объекты City
-    // валидатор!
+import org.citysorting.model.City;
 
-    //Необходимо организовать получение городов через Stream API. "заполнение коллекций должно осуществляться посредством стримов."
+import java.io.EOFException;
+import java.io.UncheckedIOException;
+import java.util.Objects;
+import java.util.Scanner;
 
-    //scanner не закрываем
-    //Итоговая коллекция должна быть CustomArrayList,
-    // но возвращаться как List<City>.
+public final class ManualDataInput implements DataInput {
+    private final Scanner scanner;
+
+    public ManualDataInput(Scanner scanner) {
+        this.scanner = Objects.requireNonNull(scanner, "Scanner");
+    }
+
+    @Override
+    public CustomArrayList<City> fill(int length) {
+        CustomArrayList<City> collection = new CustomArrayList<>();
+        for (int i = 0; i < length; i++) {
+            collection.add(readCity());
+        }
+        return collection;
+    }
+
+    /** Читает одну запись целиком или три поля по очереди. */
+    private City readCity() {
+        while (true) {
+            try {
+                String first = prompt("Название города или строка название;население;год: ");
+                if (first.isBlank() || first.contains(";")) {
+                    return CityParser.parse(first);
+                }
+                int population = CityParser.parseNumber(prompt("Население: "), "Население");
+                int year = CityParser.parseNumber(prompt("Год основания: "), "Год основания");
+                return City.builder().name(first).population(population).foundedYear(year).build();
+            } catch (IllegalArgumentException e) {
+                System.out.println("Ошибка: " + e.getMessage() + ". Повторите ввод этого города.");
+            }
+        }
+    }
+
+    private String prompt(String message) {
+        System.out.print(message);
+        if (!scanner.hasNextLine()) {
+            throw new UncheckedIOException(new EOFException("Ввод прерван до завершения записи"));
+        }
+        return scanner.nextLine();
+    }
 }

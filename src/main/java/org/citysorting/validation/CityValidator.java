@@ -1,23 +1,32 @@
 package org.citysorting.validation;
 
-public class CityValidator {
+import java.time.Year;
+import java.util.regex.Pattern;
 
-    // вызывается из Builder перед созданием объекта City
+/** Общие правила для всех источников и прямого вызова City.Builder. */
+public final class CityValidator {
+    private static final Pattern FORBIDDEN = Pattern.compile(";|\\R");
 
-    // сюда прилетают:
-    // String name
-    // int population
-    // int foundationYear
-    // static void validate(String name, int population,int foundationYear)
-    // проверяем все 3 поля
-    // название не null, не пустое и не состоит из пробелов
-    // без левых символов
-    // население больше 0
-    // год основания от -10000 до текущего года
-    // 0 год не допускаем, отрицательные - до нашей эры
-    // если все ок, ничего не возвращаем
-    // если данные невалидные - IllegalArgumentException
-    // в исключении указываем, что именно не так
-    // сюда не пихаем вывод в консоль
+    private CityValidator() {
+    }
 
+    public static void validate(String name, int population, int foundedYear) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Введите название города");
+        }
+        // Проверяем до strip(), иначе перенос строки на краю останется незамеченным.
+        if (FORBIDDEN.matcher(name).find()) {
+            throw new IllegalArgumentException("Название не должно содержать точку с запятой или перенос строки");
+        }
+        if (population < 0) {
+            throw new IllegalArgumentException("Население не может быть отрицательным");
+        }
+        if (foundedYear == 0) {
+            throw new IllegalArgumentException("Нулевого года нет. Годы до нашей эры вводите со знаком минус");
+        }
+        int currentYear = Year.now().getValue();
+        if (foundedYear > currentYear) {
+            throw new IllegalArgumentException("Год основания не может быть позже " + currentYear);
+        }
+    }
 }

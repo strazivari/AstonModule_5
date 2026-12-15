@@ -1,42 +1,32 @@
 package org.citysorting.validation;
 
+import java.time.Year;
 import java.util.regex.Pattern;
 
-/**
- * Валидация данных города.
- * Вызывается из Builder перед созданием объекта City.
- */
+/** Общие правила для всех источников и прямого вызова City.Builder. */
 public final class CityValidator {
-
-    private static final Pattern NAME_PATTERN =
-            Pattern.compile("^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё\\s-]{1,49}$");
-
-    /** Древнейшие города (Иерихон, Дамаск) основаны задолго до нашей эры. */
-    private static final int MIN_YEAR = -10000;
-    /** Верхняя граница — текущий год. */
-    private static final int MAX_YEAR = 2026;
+    private static final Pattern FORBIDDEN = Pattern.compile(";|\\R");
 
     private CityValidator() {
     }
 
     public static void validate(String name, int population, int foundedYear) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Название города не может быть пустым");
+            throw new IllegalArgumentException("Введите название города");
         }
-        if (!NAME_PATTERN.matcher(name.trim()).matches()) {
-            throw new IllegalArgumentException(
-                    "Название должно состоять из букв, пробелов и дефисов (2-50 символов): " + name);
+        // Проверяем до strip(), иначе перенос строки на краю останется незамеченным.
+        if (FORBIDDEN.matcher(name).find()) {
+            throw new IllegalArgumentException("Название не должно содержать точку с запятой или перенос строки");
         }
-        if (population <= 0) {
-            throw new IllegalArgumentException("Население должно быть положительным числом: " + population);
+        if (population < 0) {
+            throw new IllegalArgumentException("Население не может быть отрицательным");
         }
         if (foundedYear == 0) {
-            throw new IllegalArgumentException(
-                    "Года основания 0 не существует: после 1 года до н. э. идёт сразу 1 год н. э.");
+            throw new IllegalArgumentException("Нулевого года нет. Годы до нашей эры вводите со знаком минус");
         }
-        if (foundedYear < MIN_YEAR || foundedYear > MAX_YEAR) {
-            throw new IllegalArgumentException(
-                    "Год основания должен быть в диапазоне [" + MIN_YEAR + ", " + MAX_YEAR + "]: " + foundedYear);
+        int currentYear = Year.now().getValue();
+        if (foundedYear > currentYear) {
+            throw new IllegalArgumentException("Год основания не может быть позже " + currentYear);
         }
     }
 }

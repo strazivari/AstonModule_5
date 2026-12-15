@@ -73,7 +73,7 @@ public final class City {
         }
     }
 
-    @id86240433 (@Override)
+    @Override
     public boolean equals(Object other) {
         return other instanceof City city
                 && population == city.population
@@ -81,12 +81,12 @@ public final class City {
                 && name.equals(city.name);
     }
 
-    @id86240433 (@Override)
+    @Override
     public int hashCode() {
         return Objects.hash(name, population, foundedYear);
     }
 
-    @id86240433 (@Override)
+    @Override
     public String toString() {
         return String.format("Город{название='%s', население=%d, год основания=%d}",
                 name, population, foundedYear);

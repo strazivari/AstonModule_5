@@ -5,16 +5,17 @@ import org.citysorting.model.City;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Objects;
 import java.util.SplittableRandom;
 import java.util.random.RandomGenerator;
-import java.util.stream.Stream;
 
 public final class RandomDataInput implements DataInput {
+    private static final Path CATALOG = Path.of("cities.csv");
+
     private final RandomGenerator random;
 
     public RandomDataInput() {
@@ -26,29 +27,34 @@ public final class RandomDataInput implements DataInput {
         this.random = Objects.requireNonNull(random);
     }
 
-    @id86240433 (@Override)
-    public Stream<City> createStream() throws IOException {
-        InputStream resource = RandomDataInput.class.getResourceAsStream("/cities.csv");
-        if (resource == null) {
-            throw new IOException("Справочник cities.csv отсутствует в ресурсах приложения");
+    @Override
+    public CustomArrayList<City> fill(int length) {
+        try {
+            CustomArrayList<City> catalog = readCatalog();
+            CustomArrayList<City> collection = new CustomArrayList<>();
+            // Берём целый неизменяемый City. Запись остаётся доступной для следующего выбора.
+            for (int i = 0; i < length; i++) {
+                collection.add(catalog.get(random.nextInt(catalog.size())));
+            }
+            return collection;
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
         }
-        try (BufferedReader reader = new BufferedReader(
-                new InputStreamReader(resource, StandardCharsets.UTF_8.newDecoder()))) {
-            return sample(reader.lines());
+    }
+
+    private CustomArrayList<City> readCatalog() throws IOException {
+        if (!Files.isRegularFile(CATALOG)) {
+            throw new IOException("Справочник cities.csv не найден в папке проекта");
+        }
+        try (BufferedReader reader = Files.newBufferedReader(CATALOG, StandardCharsets.UTF_8)) {
+            CustomArrayList<City> catalog = CityParser.parseLines(reader.lines())
+                    .collect(CustomArrayList::new, CustomArrayList::add, CustomArrayList::addAll);
+            if (catalog.isEmpty()) {
+                throw new IOException("Справочник городов пуст");
+            }
+            return catalog;
         } catch (UncheckedIOException e) {
             throw new IOException("Ошибка чтения cities.csv. " + e.getCause().getMessage(), e.getCause());
         }
     }
-
-    Stream<City> sample(Stream<String> lines) throws IOException {
-        CustomArrayList<City> catalog = CityParser.parseLines(lines)
-                .collect(CustomArrayList::new, CustomArrayList::add, CustomArrayList::addAll);
-        if (catalog.isEmpty()) {
-            throw new IOException("Справочник городов пуст");
-        }
-        // Берём целый неизменяемый City. Запись остаётся доступной для следующего выбора.
-        return Stream.generate(() -> catalog.get(random.nextInt(catalog.size())));
-    }
 }
-
-

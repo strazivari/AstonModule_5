@@ -1,12 +1,13 @@
 package org.citysorting.input;
 
+import org.citysorting.collection.CustomArrayList;
+
 import org.citysorting.model.City;
 
 import java.io.EOFException;
 import java.io.UncheckedIOException;
 import java.util.Objects;
 import java.util.Scanner;
-import java.util.stream.Stream;
 
 public final class ManualDataInput implements DataInput {
     private final Scanner scanner;
@@ -15,9 +16,13 @@ public final class ManualDataInput implements DataInput {
         this.scanner = Objects.requireNonNull(scanner, "Scanner");
     }
 
-    @id86240433 (@Override)
-    public Stream<City> createStream() {
-        return Stream.generate(this::readCity);
+    @Override
+    public CustomArrayList<City> fill(int length) {
+        CustomArrayList<City> collection = new CustomArrayList<>();
+        for (int i = 0; i < length; i++) {
+            collection.add(readCity());
+        }
+        return collection;
     }
 
     /** Читает одну запись целиком или три поля по очереди. */
@@ -45,5 +50,3 @@ public final class ManualDataInput implements DataInput {
         return scanner.nextLine();
     }
 }
-
-

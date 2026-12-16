@@ -10,13 +10,13 @@ CitySortField
 |`model.City`|`getName()`|``|`String - название города`||В.Ахметов - нужны для реализации FileOutput.formatCity|
 |`model.City`|`getPopulation()`||`int - численность населения.`||В.Ахметов - нужны для реализации FileOutput.formatCity|
 |`model.City`|`getFoundationYear()`||`int -  год основания. Отрицательное значение означает год до нашей эры. 0 - ошибка`||В.Ахметов - нужны для реализации FileOutput.formatCity|
-|`model.City`|`City(String, int, int)`|название, население, год|-|Конструктор private. Создать объект напрямую нельзя — только через Builder. Ошибок нет, данные уже проверены|Тяглова Т.А.|
+|`model.City`|`City(String, int, int)`|название, население, год|-|Конструктор private. Создать объект напрямую нельзя, только через Builder. Ошибок нет, данные уже проверены|Тяглова Т.А.|
 |`model.City`|`builder()`|-|`Builder`|Статический метод, точка входа в паттерн Builder|Тяглова Т.А.|
 |`model.City`|`getFoundedYear()`|-|`int`|Псевдоним getFoundationYear(), совместимость с CONTRACT.md|Тяглова Т.А.|
 |`model.City`|`equals(Object)`|объект для сравнения|`boolean`|Сравнивает по всем трём полям. Нужен для подсчёта вхождений города|Тяглова Т.А.|
 |`model.City`|`hashCode()`|-|`int`|Согласован с equals (Objects.hash)|Тяглова Т.А.|
 |`model.City`|`toString()`|-|`String`|Читаемое представление города для вывода в меню и файл|Тяглова Т.А.|
-|`model.City.Builder`|`name(String)`|`String`|`Builder`|Запоминает значение, возвращает this (цепочка). Проверка — позже, в build()|Тяглова Т.А.|
+|`model.City.Builder`|`name(String)`|`String`|`Builder`|Запоминает значение, возвращает this (цепочка). Проверка - позже, в build()|Тяглова Т.А.|
 |`model.City.Builder`|`population(int)`|`int`|`Builder`|Хранит как Integer: null означает «поле не задано»|Тяглова Т.А.|
 |`model.City.Builder`|`foundedYear(int)`|`int`|`Builder`|Хранит как Integer|Тяглова Т.А.|
 |`model.City.Builder`|`foundationYear(int)`|`int`|`Builder`|Псевдоним foundedYear(), совместимость с CONTRACT.md|Тяглова Т.А.|

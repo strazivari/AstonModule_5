@@ -8,6 +8,6 @@ import java.util.Comparator;
 public class DefaultSortStrategy implements SortStrategy {
     @Override
     public void sort(CustomArrayList<City> cities, Comparator<City> comparator) {
-        SortingAlgorithm.selectionSort(cities, comparator);
+        SortingAlgorithm.exchangeSort(cities, comparator);
     }
 }

@@ -19,7 +19,7 @@ public class EvenSortStrategy implements SortStrategy {
                 copyCities.add(cities.get(i));
             }
         }
-        SortingAlgorithm.selectionSort(copyCities, comparator);
+        SortingAlgorithm.exchangeSort(copyCities, comparator);
         int copyIndex = 0;
         for (int i = 0; i < cities.size(); i++) {
             if (cities.get(i).getPopulation() % 2 == 0) {

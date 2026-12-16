@@ -67,7 +67,7 @@ FileOutputService
 |`sorting.SortContext`|`SortContext(strategy)`|`SortStrategy strategy — выбранная стратегия сортировки|`Новый объект SortContext`|`Инициализирует контекст с заданной стратегией.`|Владелец|
 |`sorting.SortContext`|`setStrategy(strategy)`|`SortStrategy strategy — новая стратегия сортировки|`void`|`Позволяет сменить стратегию сортировки на лету.`|Владелец|
 |`sorting.SortContext`|`sort(cities, comparator)`|`CustomArrayList<City> cities — список городов, Comparator<City> comparator — правило сравнения|`void`|`Запускает сортировку текущей стратегией. Если strategy == null — ничего не делает.`|Владелец|
-|`sorting.SortingAlgorithm`|`selectionSort(cities, comparator)`|`CustomArrayList<City> cities — список городов, Comparator<City> comparator — правило сравнения|`void`|`Статический метод сортировки выбором (in-place). Если список или компаратор null, либо размер <= 1 — ничего не делает.`|Владелец|
+|`sorting.SortingAlgorithm`|`exchangeSort(cities, comparator)`|`CustomArrayList<City> cities — список городов, Comparator<City> comparator — правило сравнения|`void`|`Статический метод сортировки выбором (in-place). Если список или компаратор null, либо размер <= 1 — ничего не делает.`|Владелец|
 
 5\ Игорь Хайрутдинов
 

@@ -60,10 +60,10 @@ public class ConsoleMenu {
         }
     }
 
-    public void run(){
-        Scanner s=new Scanner(System.in);
-        while(true){
-            boolean continueLoop=true;
+    public void run() {
+        Scanner s = new Scanner(System.in);
+        while (true) {
+            boolean continueLoop = true;
             System.out.println("Коллекции с городами. Главное меню");
             System.out.println();
             System.out.println("Выберите действие:");
@@ -74,13 +74,13 @@ public class ConsoleMenu {
             System.out.println("5. Сохранить данные в файл");
             System.out.println("0. Выход");
             System.out.print("Ваше действие: ");
-            String choice=s.nextLine();
-            try{
-                int ch=Integer.parseInt(choice);
-                switch(ch){
-                    case 1:{
-                        while(true){
-                            boolean successfulInput=true;
+            String choice = s.nextLine();
+            try {
+                int ch = Integer.parseInt(choice);
+                switch (ch) {
+                    case 1: {
+                        while (true) {
+                            boolean successfulInput = true;
                             System.out.println("Заполнение коллекции.");
                             System.out.println("Выберите способ заполнения:");
                             System.out.println("1. Вручную");

@@ -14,7 +14,7 @@ import java.util.SplittableRandom;
 import java.util.random.RandomGenerator;
 
 public final class RandomDataInput implements DataInput {
-    private static final Path CATALOG = Path.of("cities.csv");
+    private static final Path CATALOG = Path.of("src/main/java/resources/cities.csv");
 
     private final RandomGenerator random;
 

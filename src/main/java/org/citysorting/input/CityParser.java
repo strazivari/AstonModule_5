@@ -6,9 +6,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.stream.Stream;
 
-/**
- * Единый разбор записи формата название;население;год.
- */
+/** Единый разбор записи формата название;население;год. */
 public final class CityParser {
     private CityParser() {
     }
@@ -41,9 +39,7 @@ public final class CityParser {
         }
     }
 
-    /**
-     * По одному счётчику строк на открытый файл или встроенный справочник.
-     */
+    /** По одному счётчику строк на открытый файл или встроенный справочник. */
     static Stream<City> parseLines(Stream<String> lines) {
         RowParser rows = new RowParser();
         return lines.sequential().map(rows::parse);

@@ -8,6 +8,7 @@ import java.io.EOFException;
 import java.io.UncheckedIOException;
 import java.util.Objects;
 import java.util.Scanner;
+import java.util.stream.Stream;
 
 public final class ManualDataInput implements DataInput {
     private final Scanner scanner;
@@ -18,11 +19,13 @@ public final class ManualDataInput implements DataInput {
 
     @Override
     public CustomArrayList<City> fill(int length) {
-        CustomArrayList<City> collection = new CustomArrayList<>();
-        for (int i = 0; i < length; i++) {
-            collection.add(readCity());
-        }
-        return collection;
+        return Stream.generate(this::readCity)
+                .limit(length)
+                .collect(
+                        CustomArrayList::new,
+                        CustomArrayList::add,
+                        CustomArrayList::addAll
+                );
     }
 
     /** Читает одну запись целиком или три поля по очереди. */

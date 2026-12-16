@@ -12,6 +12,7 @@ import java.nio.file.Path;
 import java.util.Objects;
 import java.util.SplittableRandom;
 import java.util.random.RandomGenerator;
+import java.util.stream.Stream;
 
 public final class RandomDataInput implements DataInput {
     private static final Path CATALOG = Path.of("src/main/java/resources/cities.csv");
@@ -33,10 +34,15 @@ public final class RandomDataInput implements DataInput {
             CustomArrayList<City> catalog = readCatalog();
             CustomArrayList<City> collection = new CustomArrayList<>();
             // Берём целый неизменяемый City. Запись остаётся доступной для следующего выбора.
-            for (int i = 0; i < length; i++) {
-                collection.add(catalog.get(random.nextInt(catalog.size())));
-            }
-            return collection;
+            return Stream.generate(
+                            () -> catalog.get(random.nextInt(catalog.size()))
+                    )
+                    .limit(length)
+                    .collect(
+                            CustomArrayList::new,
+                            CustomArrayList::add,
+                            CustomArrayList::addAll
+                    );
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

@@ -1,6 +1,7 @@
 package org.citysorting.input;
 
 import org.citysorting.collection.CustomArrayList;
+
 import org.citysorting.model.City;
 
 import java.io.EOFException;

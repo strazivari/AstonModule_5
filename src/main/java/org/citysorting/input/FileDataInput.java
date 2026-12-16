@@ -20,9 +20,7 @@ public final class FileDataInput implements DataInput {
         pathSource = () -> path;
     }
 
-    /**
-     * Для существующего меню. Общий Scanner остаётся открытым.
-     */
+    /** Для существующего меню. Общий Scanner остаётся открытым. */
     public FileDataInput(Scanner scanner) {
         Objects.requireNonNull(scanner, "Scanner");
         pathSource = () -> {

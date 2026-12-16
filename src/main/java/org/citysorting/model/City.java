@@ -27,7 +27,9 @@ public final class City {
         return foundedYear;
     }
 
-    /** Совместимость с названием метода из CONTRACT.md. */
+    /**
+     * Совместимость с названием метода из CONTRACT.md.
+     */
     public int getFoundationYear() {
         return foundedYear;
     }

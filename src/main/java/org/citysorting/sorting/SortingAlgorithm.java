@@ -7,7 +7,8 @@ import java.util.Comparator;
 
 public class SortingAlgorithm {
 
-    private SortingAlgorithm() {}
+    private SortingAlgorithm() {
+    }
 
     public static void selectionSort(CustomArrayList<City> cities, Comparator<City> comparator) {
         if (cities == null || cities.size() <= 1 || comparator == null) {

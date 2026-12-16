@@ -1,7 +1,6 @@
 package org.citysorting.input;
 
 import org.citysorting.collection.CustomArrayList;
-
 import org.citysorting.model.City;
 
 import java.io.EOFException;
@@ -28,7 +27,9 @@ public final class ManualDataInput implements DataInput {
                 );
     }
 
-    /** Читает одну запись целиком или три поля по очереди. */
+    /**
+     * Читает одну запись целиком или три поля по очереди.
+     */
     private City readCity() {
         while (true) {
             try {

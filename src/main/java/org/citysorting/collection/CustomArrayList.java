@@ -5,19 +5,6 @@ import java.util.Arrays;
 import java.util.Objects;
 import java.util.RandomAccess;
 
-/**
- * Список на основе динамического массива. При заполнении массив расширяется.
- *
- * В City Sorting используется для сбора
- * объектов City из потока. Другие модули могут работать с результатом
- * через интерфейс List<City>.
- *
- * Поддерживает добавление в конец, чтение и замену по индексу.
- * Метод set возвращает прежнее значение элемента.
- *
- *  <T> тип элементов списка
- */
-
 public final class CustomArrayList<T> extends AbstractList<T> implements RandomAccess {
 
     private Object[] elements = new Object[8];
@@ -40,16 +27,20 @@ public final class CustomArrayList<T> extends AbstractList<T> implements RandomA
     }
 
     @Override
-    public T set (int index, T element) {
-        Objects.checkIndex(index,size);
+    public T set(int index, T element) {
+        Objects.checkIndex(index, size);
         T previous = elementAt(index);
         elements[index] = element;
         return previous;
     }
 
     @Override
-    public int size() {return size;}
+    public int size() {
+        return size;
+    }
 
     @SuppressWarnings("unchecked")
-    private T elementAt(int index) {return (T)  elements[index];}
+    private T elementAt(int index) {
+        return (T) elements[index];
+    }
 }

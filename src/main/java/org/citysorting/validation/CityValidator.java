@@ -3,7 +3,9 @@ package org.citysorting.validation;
 import java.time.Year;
 import java.util.regex.Pattern;
 
-/** Общие правила для всех источников и прямого вызова City.Builder. */
+/**
+ * Общие правила для всех источников и прямого вызова City.Builder.
+ */
 public final class CityValidator {
     private static final Pattern FORBIDDEN = Pattern.compile(";|\\R");
 

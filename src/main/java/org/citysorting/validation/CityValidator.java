@@ -16,6 +16,9 @@ public final class CityValidator {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Введите название города");
         }
+        if (name.matches(".*\\d.*")) {
+            throw new IllegalArgumentException("Название города должно состоять из букв");
+        }
         // Проверяем до strip(), иначе перенос строки на краю останется незамеченным.
         if (FORBIDDEN.matcher(name).find()) {
             throw new IllegalArgumentException("Название не должно содержать точку с запятой или перенос строки");

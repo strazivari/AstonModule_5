@@ -21,7 +21,7 @@ CitySortField
 |`model.City.Builder`|`foundedYear(int)`|`int`|`Builder`|Хранит как Integer|Тяглова Т.А.|
 |`model.City.Builder`|`foundationYear(int)`|`int`|`Builder`|Псевдоним foundedYear(), совместимость с CONTRACT.md|Тяглова Т.А.|
 |`model.City.Builder`|`build()`|-|`City`|1) population не указано → IllegalArgumentException; 2) foundedYear не указано → IllegalArgumentException; 3) вызывает CityValidator.validate(); 4) обрезает пробелы названия (strip()). Некорректный объект не создаётся|Тяглова Т.А.|
-|`CityValidator`|`CityValidator()`|-|-|Конструктор private — утилитарный класс, экземпляры создавать нельзя|Тяглова Т.А.|
+|`CityValidator`|`CityValidator()`|-|-|Конструктор private-утилитарный класс, экземпляры создавать нельзя|Тяглова Т.А.|
 |`CityValidator`|`validate(String, int, int)`|название, население, год|`void`|Выбрасывает IllegalArgumentException: название null/пустое; содержит «;» или перенос строки; население отрицательное; год = 0; год больше текущего (Year.now())|Тяглова Т.А.|
 
 

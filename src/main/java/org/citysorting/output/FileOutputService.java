@@ -41,11 +41,7 @@ public class FileOutputService {
     }
 
     private String formatCity(City city) {
-        //TODO: вернуть эту строку после добавления геттеров в CITY, exception удалить
-        //return city.getName() + ";" + city.getPopulation() + ";" + city.getFoundationYear();
-        throw new UnsupportedOperationException("Проверь названия геттеров в FileOutputService" +
-                "(Закомментирвоанный текст перед этим exception)" +
-                " и сравни с названиями в  City,");
+        return city.getName() + ";" + city.getPopulation() + ";" + city.getFoundationYear();
     }
 
     @SuppressWarnings("try")
